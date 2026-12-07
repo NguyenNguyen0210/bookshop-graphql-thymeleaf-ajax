@@ -1,0 +1,70 @@
+:root {
+    --brand-dark: #0f172a;
+    --brand-emerald: #059669;
+    --brand-emerald-hover: #047857;
+    --surface-bg: #f8fafc;
+}
+
+body {
+    background-color: var(--surface-bg);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.topbar {
+    background-color: var(--brand-dark);
+}
+
+.btn-emerald {
+    background-color: var(--brand-emerald);
+    border-color: var(--brand-emerald);
+    color: #fff;
+}
+
+.btn-emerald:hover {
+    background-color: var(--brand-emerald-hover);
+    border-color: var(--brand-emerald-hover);
+    color: #fff;
+}
+
+.category-list .list-group-item {
+    cursor: pointer;
+    border: none;
+    border-radius: 0.5rem;
+    margin-bottom: 0.25rem;
+    transition: all 0.15s ease;
+}
+
+.category-list .list-group-item:hover {
+    background-color: #ecfdf5;
+    color: var(--brand-emerald-hover);
+}
+
+.category-list .list-group-item.active {
+    background-color: var(--brand-emerald);
+    color: #fff;
+}
+
+.store-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 0.85rem;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.store-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0.5rem 1.25rem rgba(15, 23, 42, 0.08);
+}
+
+.store-card .card-img-top {
+    height: 175px;
+    object-fit: cover;
+}
+
+.thumb-sm {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+}

@@ -1,0 +1,81 @@
+type CategoryNode {
+    id: ID!
+    name: String!
+    iconPath: String
+    productCount: Int!
+    products: [ProductNode!]!
+}
+
+type ProductNode {
+    id: ID!
+    name: String!
+    price: Float!
+    quantity: Int!
+    discount: Float!
+    imagePath: String
+    description: String
+    active: Boolean!
+    createdAt: String
+    category: CategoryNode
+}
+
+type CategoryPagination {
+    items: [CategoryNode!]!
+    totalItems: Int!
+    totalPages: Int!
+    pageNumber: Int!
+    pageSize: Int!
+}
+
+type ProductPagination {
+    items: [ProductNode!]!
+    totalItems: Int!
+    totalPages: Int!
+    pageNumber: Int!
+    pageSize: Int!
+}
+
+input SaveCategoryInput {
+    name: String!
+    iconPath: String
+}
+
+input SaveProductInput {
+    name: String!
+    price: Float!
+    quantity: Int!
+    discount: Float
+    imagePath: String
+    description: String
+    active: Boolean
+    categoryId: ID!
+}
+
+type Query {
+    # Trang Home: Hien thi tat ca san pham gia tu thap den cao
+    allProductsSortedByPriceAsc: [ProductNode!]!
+
+    # Trang Home: Lay tat ca san pham cua 01 danh muc
+    findProductsByCategory(categoryId: ID!): [ProductNode!]!
+
+    # Danh sach & Tim kiem phan trang Category
+    allCategories: [CategoryNode!]!
+    categoryDetail(id: ID!): CategoryNode
+    pagedCategories(keyword: String, page: Int = 0, size: Int = 5): CategoryPagination!
+
+    # Danh sach & Tim kiem phan trang Product
+    productDetail(id: ID!): ProductNode
+    pagedProducts(keyword: String, categoryId: ID, priceOrder: String, page: Int = 0, size: Int = 5): ProductPagination!
+}
+
+type Mutation {
+    # CRUD Category
+    addCategory(input: SaveCategoryInput!): CategoryNode!
+    editCategory(id: ID!, input: SaveCategoryInput!): CategoryNode!
+    removeCategory(id: ID!): Boolean!
+
+    # CRUD Product
+    addProduct(input: SaveProductInput!): ProductNode!
+    editProduct(id: ID!, input: SaveProductInput!): ProductNode!
+    removeProduct(id: ID!): Boolean!
+}

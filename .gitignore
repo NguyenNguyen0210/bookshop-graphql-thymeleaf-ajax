@@ -1,0 +1,11 @@
+target/
+gql-uploads/
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+*.log
+.DS_Store
+Thumbs.db
